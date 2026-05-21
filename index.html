@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Swarm — AI Workflow Orchestrator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="logo-icon">⬡</span>
+                <h1>Agent Swarm</h1>
+            </div>
+            <p class="tagline">Multi-agent AI orchestration — watch agents decompose, coordinate, and execute tasks in real-time</p>
+            <div class="badges">
+                <span class="badge agent">Built with Agents</span>
+                <span class="badge ai">AI-Driven Workflow</span>
+                <span class="badge realtime">Real-time Orchestration</span>
+            </div>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="input-wrapper">
+                <textarea id="goalInput" placeholder="Describe your goal... e.g. 'Create a marketing strategy for a new SaaS product launch'" rows="3"></textarea>
+                <button id="runBtn" onclick="startOrchestration()">
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-text">Run Agent Swarm</span>
+                </button>
+            </div>
+            <div class="presets">
+                <span class="preset-label">Try:</span>
+                <button class="preset-btn" onclick="setPreset('research')">Research a competitor</button>
+                <button class="preset-btn" onclick="setPreset('launch')">Plan a product launch</button>
+                <button class="preset-btn" onclick="setPreset('debug')">Debug a production issue</button>
+                <button class="preset-btn" onclick="setPreset('content')">Create content strategy</button>
+            </div>
+        </section>
+
+        <!-- Agent Pool -->
+        <section class="agent-pool" id="agentPool">
+            <h2>Available Agents</h2>
+            <div class="agents-grid" id="agentsGrid"></div>
+        </section>
+
+        <!-- Workflow Canvas -->
+        <section class="workflow-section" id="workflowSection" style="display:none">
+            <h2>Workflow Execution</h2>
+            <div class="workflow-canvas" id="workflowCanvas">
+                <svg id="connections" class="connections-svg"></svg>
+                <div id="workflowNodes"></div>
+            </div>
+        </section>
+
+        <!-- Live Terminal -->
+        <section class="terminal-section" id="terminalSection" style="display:none">
+            <h2>Agent Activity Log</h2>
+            <div class="terminal" id="terminal">
+                <div class="terminal-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="terminal-title">agent-swarm.log</span>
+                </div>
+                <div class="terminal-body" id="terminalBody"></div>
+            </div>
+        </section>
+
+        <!-- Results -->
+        <section class="results-section" id="resultsSection" style="display:none">
+            <h2>Orchestration Result</h2>
+            <div class="results-card" id="resultsCard"></div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats-section" id="statsSection" style="display:none">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="statAgents">0</div>
+                    <div class="stat-label">Agents Used</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statTasks">0</div>
+                    <div class="stat-label">Tasks Decomposed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statTime">0s</div>
+                    <div class="stat-label">Total Time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statTokens">0</div>
+                    <div class="stat-label">Tokens Simulated</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture -->
+        <section class="arch-section">
+            <h2>Architecture</h2>
+            <pre class="arch-diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                     USER GOAL INPUT                         │
+└──────────────────────────┬──────────────────────────────────┘
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────────┐
+│                  ORCHESTRATOR AGENT                          │
+│         (Decomposes goal → subtask graph)                   │
+└──────────────────────────┬──────────────────────────────────┘
+                           │
+              ┌────────────┼────────────┐
+              ▼            ▼            ▼
+        ┌──────────┐ ┌──────────┐ ┌──────────┐
+        │ RESEARCH │ │ ANALYSIS │ │ CREATIVE │
+        │  AGENT   │ │  AGENT   │ │  AGENT   │
+        └────┬─────┘ └────┬─────┘ └────┬─────┘
+             │            │            │
+             └────────────┼────────────┘
+                          ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   SYNTHESIS AGENT                            │
+│          (Merges outputs → coherent result)                 │
+└──────────────────────────┬──────────────────────────────────┘
+                           ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    FINAL OUTPUT                              │
+└─────────────────────────────────────────────────────────────┘</pre>
+        </section>
+
+        <footer>
+            <p>Built with Agents — AI-Driven Workflow Orchestration Demo</p>
+            <p class="footer-note">This is a simulation showcasing multi-agent coordination patterns. In production, each agent would be powered by an LLM with specialized tools.</p>
+        </footer>
+    </div>
+
+    <script src="agents.js"></script>
+    <script src="orchestrator.js"></script>
+    <script src="ui.js"></script>
+</body>
+</html>
